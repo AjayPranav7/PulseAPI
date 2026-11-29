@@ -1,0 +1,51 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js dependencies
+node_modules/
+
+# Generated frontend builds
+dist/
+dist-ssr/
+
+# Logs
+*.log
+
+# Database files and backups
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+backups/
+
+# Private keys and certificates
+*.pem
+*.key
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Hosting configuration caches
+.vercel/
