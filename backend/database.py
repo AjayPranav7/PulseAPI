@@ -1,5 +1,6 @@
 
 import os
+import certifi
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -23,11 +24,27 @@ DATABASE_URL = URL.create(
 
 
 # Create the database engine
+DB_SSL = os.getenv(
+    "DB_SSL", "false"
+).strip().lower() == "true"
+
+
+connect_args = {}
+
+if DB_SSL:
+    connect_args = {
+        "ssl_ca": certifi.where(),
+        "ssl_verify_cert": True,
+        "ssl_verify_identity": True
+    }
+
+
 engine = create_engine(
     DATABASE_URL,
-    pool_pre_ping=True
+    pool_pre_ping=True,
+    pool_recycle=300,
+    connect_args=connect_args
 )
-
 
 # Configure the database session factory
 SessionLocal = sessionmaker(
