@@ -1,6 +1,5 @@
 from sqlalchemy import select, func, case, and_
-from sqlalchemy.orm import Session, aliased
-
+from sqlalchemy.orm import Session
 from models import APIEndpoint, MonitoringLog
 from schemas import (
     OverviewAnalyticsResponse,
@@ -114,19 +113,21 @@ def get_api_analytics(
         .subquery()
     )
 
-    latest = aliased(MonitoringLog)
-
-    latest_id = (
-        select(MonitoringLog.id)
-        .where(MonitoringLog.api_id == APIEndpoint.id)
-        .order_by(
-            MonitoringLog.checked_at.desc(),
-            MonitoringLog.id.desc()
-        )
-        .limit(1)
-        .correlate(APIEndpoint)
-        .scalar_subquery()
+    latest = (
+    select(
+        MonitoringLog.api_id,
+        MonitoringLog.is_up,
+        MonitoringLog.checked_at,
+        func.row_number().over(
+            partition_by=MonitoringLog.api_id,
+            order_by=(
+                MonitoringLog.checked_at.desc(),
+                MonitoringLog.id.desc()
+            )
+        ).label("row_num")
     )
+    .subquery()
+)
 
     statement = (
         select(
@@ -141,8 +142,8 @@ def get_api_analytics(
             stats.c.min_response_time_ms,
             stats.c.max_response_time_ms,
 
-            latest.is_up.label("latest_is_up"),
-            latest.checked_at.label("latest_checked_at")
+            latest.c.is_up.label("latest_is_up"),
+            latest.c.checked_at.label("latest_checked_at")
         )
         .select_from(APIEndpoint)
         .outerjoin(
@@ -152,10 +153,10 @@ def get_api_analytics(
         .outerjoin(
             latest,
             and_(
-                latest.api_id == APIEndpoint.id,
-                latest.id == latest_id
+                latest.c.api_id == APIEndpoint.id,
+                latest.c.row_num == 1
+            )
         )
-    )
         .order_by(APIEndpoint.id)
     )
 
