@@ -49,3 +49,9 @@ Thumbs.db
 
 # Hosting configuration caches
 .vercel/
+
+# Private credentials
+tidbpassword.txt
+
+# Local development documentation
+PulseAPI_Development_Log.md
