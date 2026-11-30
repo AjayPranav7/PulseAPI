@@ -3,7 +3,7 @@ const BASE_URL = (
   "http://127.0.0.1:8000"
 ).replace(/\/$/, "");
 
-const READ_TIMEOUT = 15000;
+const READ_TIMEOUT = 90000;
 const WRITE_TIMEOUT = 60000;
 
 async function request(path, options = {}) {
