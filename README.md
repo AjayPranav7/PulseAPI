@@ -213,3 +213,34 @@ PulseAPI/
 ## Deployment status
 
 Source code published on GitHub. Cloud deployment and live demonstration are in preparation.
+
+## Live Demo
+
+- [Launch PulseAPI](https://pulseapi-gamma.vercel.app/)
+- [REST API Documentation](https://pulseapi-backend-qwip.onrender.com/docs)
+
+> The backend uses Render's free hosting tier.
+> Initial requests may take longer after inactivity.
+
+## Cloud Deployment
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | TiDB Cloud (MySQL-compatible) |
+| Version Control | GitHub |
+
+## Application Screenshots
+
+### Monitoring Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Performance Analytics
+![Analytics](screenshots/analytics.png)
+
+### API Management
+![API Management](screenshots/api-management.png)
+
+### REST API Documentation
+![Swagger](screenshots/swagger.png)
